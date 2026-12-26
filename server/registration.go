@@ -39,8 +39,9 @@ func BeginRegistration(c *gin.Context) {
 		usersDB.PutUser(user)
 	}
 
-	registerOptions := func(credCreationOpts *protocol.PublicKeyCredentialCreationOptions) {
+	registerOptions := func(credCreationOpts *protocol.PublicKeyCredentialCreationOptions) error {
 		credCreationOpts.CredentialExcludeList = user.CredentialExcludeList()
+		return nil
 	}
 
 	authSelect := protocol.AuthenticatorSelection{
